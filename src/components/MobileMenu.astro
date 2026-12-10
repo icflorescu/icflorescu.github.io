@@ -12,22 +12,33 @@ const { items } = Astro.props;
 
 <button type="button" class="menu-toggle" popovertarget="menu" aria-label="Menu">
   {/* Three bars that fold into an X while the menu is open */}
-  <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+  <span class="bars" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+  </span>
 </button>
 <div id="menu" class="menu" popover>
   <nav class="panel" aria-label="Sections">
     <ul>
-      {
-        items.map((item) => (
-          <li>
-            <a class="nav-link" href={item.href}>{item.label}</a>
-          </li>
-        ))
-      }
+      {items.map((item) => (
+        <li>
+          <a class="nav-link" href={item.href}>
+            {item.label}
+          </a>
+        </li>
+      ))}
     </ul>
   </nav>
   {/* Fills the rest of the screen, dimming the page; a tap on it closes the menu, without JS too */}
-  <button type="button" class="scrim" popovertarget="menu" popovertargetaction="hide" tabindex="-1" aria-hidden="true"></button>
+  <button
+    type="button"
+    class="scrim"
+    popovertarget="menu"
+    popovertargetaction="hide"
+    tabindex="-1"
+    aria-hidden="true"
+  ></button>
 </div>
 
 <script>

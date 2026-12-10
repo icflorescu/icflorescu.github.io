@@ -11,5 +11,7 @@
     "…": true,
     "×": true,
     "·": true
-  }
+  },
+  "js/ts.tsdk.path": "node_modules/typescript/lib",
+  "eslint.enable": false
 }

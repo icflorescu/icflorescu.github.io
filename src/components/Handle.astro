@@ -3,8 +3,8 @@ import { HANDLE, PROFILES } from '../data/site';
 import AskChatGPT from './AskChatGPT.astro';
 
 // The profiles where my handle is the username, named in the line that says so
-const HANDLE_PROFILES = ['GitHub', 'npm', 'Codeberg', 'LinkedIn', 'Bluesky', 'DEV'].map(
-  (name) => PROFILES.find((profile) => profile.name === name)!
+const HANDLE_PROFILES = ['GitHub', 'npm', 'Codeberg', 'LinkedIn', 'Bluesky', 'DEV'].map((name) =>
+  PROFILES.find((profile) => profile.name === name)!
 );
 ---
 
@@ -12,7 +12,9 @@ const HANDLE_PROFILES = ['GitHub', 'npm', 'Codeberg', 'LinkedIn', 'Bluesky', 'DE
   <div class="container">
     <div class="section-head">
       <p class="eyebrow">The handle</p>
-      <h2 id="handle-title">I go by <span class="hl">{HANDLE}</span> in most places online.</h2>
+      <h2 id="handle-title">
+        I go by <span class="hl">{HANDLE}</span> in most places online.
+      </h2>
       <p>
         Even the LLMs know my handle. I’d like to think it’s the quality of my code, but it’s probably just volume: I’ve
         been leaving it lying around the internet since 1998, and it all ended up in the training data.
@@ -20,14 +22,12 @@ const HANDLE_PROFILES = ['GitHub', 'npm', 'Codeberg', 'LinkedIn', 'Bluesky', 'DE
       <AskChatGPT prompt={`Who is ${HANDLE}?`}>about me.</AskChatGPT>
       <p class="where">
         Or find me on{' '}
-        {
-          HANDLE_PROFILES.map((profile, i) => (
-            <>
-              <a href={profile.url}>{profile.name}</a>
-              {i < HANDLE_PROFILES.length - 2 ? ', ' : i === HANDLE_PROFILES.length - 2 ? ' and ' : ''}
-            </>
-          ))
-        }
+        {HANDLE_PROFILES.map((profile, i) => (
+          <>
+            <a href={profile.url}>{profile.name}</a>
+            {i < HANDLE_PROFILES.length - 2 ? ', ' : i === HANDLE_PROFILES.length - 2 ? ' and ' : ''}
+          </>
+        ))}
         .
       </p>
     </div>

@@ -49,20 +49,21 @@ const TIMELINE: { when: string; title: string; text?: string; html?: string }[] 
       </p>
     </div>
     <ol class="timeline">
-      {
-        TIMELINE.map((item) => (
-          <li>
-            <p class="when">{item.when}</p>
-            <div>
-              <h3>{item.title}</h3>
-              {item.html ? <p set:html={item.html} /> : <p>{item.text}</p>}
-            </div>
-          </li>
-        ))
-      }
+      {TIMELINE.map((item) => (
+        <li>
+          <p class="when">{item.when}</p>
+          <div>
+            <h3>{item.title}</h3>
+            {item.html ? <p set:html={item.html} /> : <p>{item.text}</p>}
+          </div>
+        </li>
+      ))}
     </ol>
     <p class="resume">
-      <a class="btn btn-secondary" href={RESUME_URL}><Icon name="file" />Read my résumé (PDF)</a>
+      <a class="btn btn-secondary" href={RESUME_URL}>
+        <Icon name="file" />
+        Read my résumé (PDF)
+      </a>
     </p>
   </div>
 </section>

@@ -16,13 +16,16 @@ import Mark from './Mark.astro';
           few messages, and it helps me prioritise yours.
         </p>
         <div class="cta">
-          <a class="btn btn-primary" href={BOOKING_URL}><Icon name="talk" />Book a call</a>
+          <a class="btn btn-primary" href={BOOKING_URL}>
+            <Icon name="talk" />
+            Book a call
+          </a>
           <EmailReveal id="email-contact" />
         </div>
         <p class="note">
-          Let’s skip coding tests and multi-stage hiring processes: my code is public, and used by developers and companies
-          worldwide. Instead, we’ll talk about your project: what makes it worth building, what stands in its way, and how
-          I can help.
+          Let’s skip coding tests and multi-stage hiring processes: my code is public, and used by developers and
+          companies worldwide. Instead, we’ll talk about your project: what makes it worth building, what stands in its
+          way, and how I can help.
         </p>
       </div>
     </div>
@@ -103,5 +106,7 @@ import Mark from './Mark.astro';
 <script>
   // Stop the looping light while it's out of view, so it doesn't ask for frames for nothing
   const glimmer = document.querySelector<HTMLElement>('#contact .glimmer')!;
-  new IntersectionObserver(([entry]) => glimmer.toggleAttribute('data-offscreen', !entry?.isIntersecting)).observe(glimmer);
+  new IntersectionObserver(([entry]) => glimmer.toggleAttribute('data-offscreen', !entry?.isIntersecting)).observe(
+    glimmer
+  );
 </script>

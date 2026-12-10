@@ -73,14 +73,28 @@ const jsonLd = {
     <meta name="description" content={DESCRIPTION} />
     <meta name="author" content={NAME} />
     <link rel="canonical" href={SITE_URL} />
-    {PRELOADED_FONTS.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+    {PRELOADED_FONTS.map((href) => (
+      <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+    ))}
 
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#faf8f3" data-scheme="light" data-color="#faf8f3" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#121211" data-scheme="dark" data-color="#121211" media="(prefers-color-scheme: dark)" />
+    <meta
+      name="theme-color"
+      content="#faf8f3"
+      data-scheme="light"
+      data-color="#faf8f3"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#121211"
+      data-scheme="dark"
+      data-color="#121211"
+      media="(prefers-color-scheme: dark)"
+    />
 
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content={NAME} />
@@ -90,7 +104,10 @@ const jsonLd = {
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${NAME}: hands-on fractional CTO, product builder and open-source author`} />
+    <meta
+      property="og:image:alt"
+      content={`${NAME}: hands-on fractional CTO, product builder and open-source author`}
+    />
     <meta property="og:locale" content="en_US" />
     <meta property="profile:first_name" content="Ionuț-Cristian" />
     <meta property="profile:last_name" content="Florescu" />
@@ -103,7 +120,6 @@ const jsonLd = {
     <meta name="twitter:image" content={ogImage} />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-
     <!-- Before first paint: flag JS support, and apply a saved color-scheme choice (no flash of the wrong theme) -->
     <script is:inline>
       document.documentElement.classList.add('js');
@@ -120,7 +136,9 @@ const jsonLd = {
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
     <slot />
     <script>
       // Fade in images marked data-fade (see global.css) once they're both loaded and in view (a fifth of them

@@ -13,7 +13,9 @@ const url = `https://chatgpt.com/?q=${encodeURIComponent(prompt)}`;
 
 <aside class:list={['ask', className]}>
   <Icon name="sparkles" />
-  <p>Ask <a href={url}>ChatGPT</a> <slot /></p>
+  <p>
+    Ask <a href={url}>ChatGPT</a> <slot />
+  </p>
 </aside>
 
 <style>

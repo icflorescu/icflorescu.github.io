@@ -49,9 +49,15 @@ const FACTS = [
         production code; I've also learned which code isn't worth writing.
       </p>
       <div class="cta">
-        <a class="btn btn-primary" href={BOOKING_URL}><Icon name="talk" />Book a call</a>
+        <a class="btn btn-primary" href={BOOKING_URL}>
+          <Icon name="talk" />
+          Book a call
+        </a>
         <EmailReveal id="email-hero" />
-        <a class="btn btn-secondary" href={RESUME_DOWNLOAD_URL} target="_self"><Icon name="download" />Résumé (PDF)</a>
+        <a class="btn btn-secondary" href={RESUME_DOWNLOAD_URL} target="_self">
+          <Icon name="download" />
+          Résumé (PDF)
+        </a>
       </div>
     </div>
     <div class="portrait">
@@ -71,18 +77,16 @@ const FACTS = [
   </div>
   <div class="container">
     <ul class="facts">
-      {
-        FACTS.map((fact) => (
-          <li>
-            <strong>
-              {fact.before}
-              <Count {...fact.count} />
-              {fact.after}
-            </strong>
-            <span>{fact.label}</span>
-          </li>
-        ))
-      }
+      {FACTS.map((fact) => (
+        <li>
+          <strong>
+            {fact.before}
+            <Count {...fact.count} />
+            {fact.after}
+          </strong>
+          <span>{fact.label}</span>
+        </li>
+      ))}
     </ul>
   </div>
 </section>

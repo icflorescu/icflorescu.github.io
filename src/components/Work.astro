@@ -90,35 +90,39 @@ const PRODUCTS: Product[] = [
       <p>Products I've taken from the first commit to production, then stayed on to run.</p>
     </div>
     <div class="products">
-      {
-        PRODUCTS.map((product) => (
-          <article class="card product">
-            <a class="shot img-link" href={product.url} tabindex="-1" aria-hidden="true">
-              <Image src={product.image} alt={product.alt} data-fade widths={[480, 800, 1100]} sizes="(max-width: 56rem) 100vw, 34rem" />
-            </a>
-            <div class="body">
-              <p class="role">{product.role}</p>
-              <h3>
-                <a href={product.url}>
-                  <span class="underline-grow">{product.name}</span>
-                  <Icon name="arrow" />
-                </a>
-              </h3>
-              <p class="intro">{product.intro}</p>
-              <ul class="points">
-                {product.points.map((point) => (
-                  <li>{point}</li>
-                ))}
-              </ul>
-              <ul class="chips" aria-label="Tech stack">
-                {product.stack.map((tech) => (
-                  <li>{tech}</li>
-                ))}
-              </ul>
-            </div>
-          </article>
-        ))
-      }
+      {PRODUCTS.map((product) => (
+        <article class="card product">
+          <a class="shot img-link" href={product.url} tabindex="-1" aria-hidden="true">
+            <Image
+              src={product.image}
+              alt={product.alt}
+              data-fade
+              widths={[480, 800, 1100]}
+              sizes="(max-width: 56rem) 100vw, 34rem"
+            />
+          </a>
+          <div class="body">
+            <p class="role">{product.role}</p>
+            <h3>
+              <a href={product.url}>
+                <span class="underline-grow">{product.name}</span>
+                <Icon name="arrow" />
+              </a>
+            </h3>
+            <p class="intro">{product.intro}</p>
+            <ul class="points">
+              {product.points.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+            <ul class="chips" aria-label="Tech stack">
+              {product.stack.map((tech) => (
+                <li>{tech}</li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
     </div>
   </div>
 </section>

@@ -6,21 +6,31 @@ import { NAME, PROFILES, RESUME_DOWNLOAD_URL, SOURCE_URL, SPONSORS_URL } from '.
   <div class="container inner">
     <nav aria-label="Profiles elsewhere">
       <ul>
-        {
-          PROFILES.map((profile) => (
-            <li>
-              <a class="nav-link" href={profile.url} rel="me">
-                {profile.name}
-              </a>
-            </li>
-          ))
-        }
-        <li><a class="nav-link" href={SPONSORS_URL}>Sponsor my work</a></li>
-        <li><a class="nav-link" href={RESUME_DOWNLOAD_URL} target="_self">Résumé</a></li>
+        {PROFILES.map((profile) => (
+          <li>
+            <a class="nav-link" href={profile.url} rel="me">
+              {profile.name}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a class="nav-link" href={SPONSORS_URL}>
+            Sponsor my work
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" href={RESUME_DOWNLOAD_URL} target="_self">
+            Résumé
+          </a>
+        </li>
       </ul>
     </nav>
     <p>
-      © {new Date().getFullYear()} {NAME}. Built with Astro, hosted on GitHub Pages, <a class="nav-link" href={SOURCE_URL}>source on GitHub</a>.
+      © {new Date().getFullYear()} {NAME}. Built with Astro, hosted on GitHub Pages,{' '}
+      <a class="nav-link" href={SOURCE_URL}>
+        source on GitHub
+      </a>
+      .
     </p>
   </div>
 </footer>

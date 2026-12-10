@@ -51,29 +51,27 @@ const PRINCIPLES = [
       </p>
     </div>
     <ul class="offers">
-      {
-        OFFERS.map((offer, i) => (
-          <li class="card">
-            <span class="num" aria-hidden="true">
-              0{i + 1}
-            </span>
-            <h3>{offer.title}</h3>
-            <p>{offer.body}</p>
-          </li>
-        ))
-      }
+      {OFFERS.map((offer, i) => (
+        <li class="card">
+          <span class="num" aria-hidden="true">
+            0{i + 1}
+          </span>
+          <h3>{offer.title}</h3>
+          <p>{offer.body}</p>
+        </li>
+      ))}
     </ul>
     <ul class="principles">
-      {
-        PRINCIPLES.map((principle) => (
-          <li>
-            <h3>{principle.title}</h3>
-            <p>{principle.body}</p>
-          </li>
-        ))
-      }
+      {PRINCIPLES.map((principle) => (
+        <li>
+          <h3>{principle.title}</h3>
+          <p>{principle.body}</p>
+        </li>
+      ))}
     </ul>
-    <AskChatGPT prompt={PRICE_PROMPT} class="quote">for a ballpark quote.</AskChatGPT>
+    <AskChatGPT prompt={PRICE_PROMPT} class="quote">
+      for a ballpark quote.
+    </AskChatGPT>
   </div>
 </section>
 

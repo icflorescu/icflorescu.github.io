@@ -28,6 +28,7 @@ Private context (content decisions, research notes, open items) lives in `CLAUDE
 - Astro 7, static output, one page. **Bun only** (no npm, pnpm or Node scripts); exact versions pinned (`bunfig.toml`).
 - TypeScript 6: `astro check` doesn't accept 7.0. Move to 7 only once 7.1 ships (it also needs `@astrojs/ts-content-mapper`).
 - Biome for lint and format; `bun run check` also fails on formatting, so run `bun run format` first.
+- **`.astro` formatting is Prettier's** (`prettier-plugin-astro`, options mirrored from Biome in `.prettierrc`); Biome only lints `.astro` and its frontmatter, because it doesn't format Astro markup. `bun run format` runs both.
 - Commands: `bun run dev | build | preview | check | format | generate-images`.
 - `scripts/generate-images.ts` derives the favicon set, app icons and `og.png` from the mark drawings in `src/assets/mark/`. Rerun it after changing the mark or the social image. The tab icon keeps dark `#1A1A18` letters on purpose.
 

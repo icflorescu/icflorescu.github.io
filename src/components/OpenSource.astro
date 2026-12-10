@@ -133,9 +133,9 @@ const MORE = [
       <p class="eyebrow">Open source</p>
       <h2 id="oss-title">My code is public. Judge the work.</h2>
       <p>
-        Typed APIs, real docs and a docs site I design myself, every time. My packages add up to {
-          compact(stats.yearlyDownloads)
-        } npm downloads over the past year, and most of the code was written by hand, years before AI coding assistants.
+        Typed APIs, real docs and a docs site I design myself, every time. My packages add up to{' '}
+        {compact(stats.yearlyDownloads)} npm downloads over the past year, and most of the code was written by hand,
+        years before AI coding assistants.
       </p>
     </div>
 
@@ -143,7 +143,9 @@ const MORE = [
       <div class="featured-body">
         <p class="role">Since 2022 · my most popular project</p>
         <h3>
-          <a href="https://icflorescu.github.io/mantine-datatable/"><span class="underline-grow">Mantine DataTable</span> <Icon name="arrow" /></a>
+          <a href="https://icflorescu.github.io/mantine-datatable/">
+            <span class="underline-grow">Mantine DataTable</span> <Icon name="arrow" />
+          </a>
         </h3>
         <p>
           The table component for data-rich Mantine applications: asynchronous data loading, pagination, sorting, row
@@ -166,71 +168,84 @@ const MORE = [
         </dl>
         <p class="users-label">Used by developers and companies such as</p>
         <ul class="users">
-          {USERS.map((user) => <li>{user}</li>)}
+          {USERS.map((user) => (
+            <li>{user}</li>
+          ))}
         </ul>
       </div>
-      <a class="featured-shot img-link" href="https://icflorescu.github.io/mantine-datatable/" tabindex="-1" aria-hidden="true">
+      <a
+        class="featured-shot img-link"
+        href="https://icflorescu.github.io/mantine-datatable/"
+        tabindex="-1"
+        aria-hidden="true"
+      >
         <Image
           src={datatable}
           alt="The Mantine DataTable documentation site, with a data table showing row selection and a context menu"
-          data-fade widths={[600, 900, 1400]} sizes="(max-width: 56rem) 100vw, 40rem" />
+          data-fade
+          widths={[600, 900, 1400]}
+          sizes="(max-width: 56rem) 100vw, 40rem"
+        />
       </a>
     </article>
 
     <div class="testimonials">
-      {
-        TESTIMONIALS.map((t) => (
-          <figure>
-            <blockquote>“{t.quote}”</blockquote>
-            <figcaption>
-              <a href={t.url}>{t.author}</a>, {t.org}
-            </figcaption>
-          </figure>
-        ))
-      }
+      {TESTIMONIALS.map((t) => (
+        <figure>
+          <blockquote>“{t.quote}”</blockquote>
+          <figcaption>
+            <a href={t.url}>{t.author}</a>, {t.org}
+          </figcaption>
+        </figure>
+      ))}
     </div>
 
     <ul class="projects">
-      {
-        PROJECTS.map((project) => (
-          <li class="card">
-            <a class="project-shot img-link" href={project.url} tabindex="-1" aria-hidden="true">
-              <Image src={project.image} alt={project.alt} data-fade widths={[400, 700, 1000]} sizes="(max-width: 40rem) 100vw, (max-width: 60rem) 45vw, 22rem" />
-            </a>
-            <div class="project-body">
-              <h3>
-                <a href={project.url}><span class="underline-grow">{project.name}</span></a>
-              </h3>
-              <p>{project.text}</p>
-              <p class="meta">
-                {project.downloads !== undefined && (
-                  <>
-                    <Count to={project.downloads} format="compact" /> downloads/month ·{' '}
-                  </>
-                )}
-                <Count to={project.stars} format="thousands" /> stars
-              </p>
-            </div>
-          </li>
-        ))
-      }
+      {PROJECTS.map((project) => (
+        <li class="card">
+          <a class="project-shot img-link" href={project.url} tabindex="-1" aria-hidden="true">
+            <Image
+              src={project.image}
+              alt={project.alt}
+              data-fade
+              widths={[400, 700, 1000]}
+              sizes="(max-width: 40rem) 100vw, (max-width: 60rem) 45vw, 22rem"
+            />
+          </a>
+          <div class="project-body">
+            <h3>
+              <a href={project.url}>
+                <span class="underline-grow">{project.name}</span>
+              </a>
+            </h3>
+            <p>{project.text}</p>
+            <p class="meta">
+              {project.downloads !== undefined && (
+                <>
+                  <Count to={project.downloads} format="compact" /> downloads/month ·{' '}
+                </>
+              )}
+              <Count to={project.stars} format="thousands" /> stars
+            </p>
+          </div>
+        </li>
+      ))}
     </ul>
 
     <div class="more">
       <h3>And a few more, old and new</h3>
       <ul>
-        {
-          MORE.map((item) => (
-            <li>
-              <a href={item.url}>{item.name}</a>: {item.text}
-            </li>
-          ))
-        }
+        {MORE.map((item) => (
+          <li>
+            <a href={item.url}>{item.name}</a>: {item.text}
+          </li>
+        ))}
       </ul>
       <p class="more-links">
-        <a href="https://github.com/icflorescu#notable-open-source-projects-ive-built-over-the-years"
-          >Everything else is on GitHub</a
-        >. I've also contributed to Mantine, tRPC and TanStack.
+        <a href="https://github.com/icflorescu#notable-open-source-projects-ive-built-over-the-years">
+          Everything else is on GitHub
+        </a>
+        . I've also contributed to Mantine, tRPC and TanStack.
       </p>
     </div>
 

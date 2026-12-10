@@ -22,26 +22,37 @@ const NAV = [
       <span class="name">
         <span class="name-full">{NAME}</span>
         {/* The link's aria-label already names it in full, so screen readers skip this one */}
-        <span class="name-short" aria-hidden="true">{NAME_SHORT}</span>
+        <span class="name-short" aria-hidden="true">
+          {NAME_SHORT}
+        </span>
       </span>
     </a>
     <nav aria-label="Sections">
       <ul>
-        {
-          NAV.map((item) => (
-            <li>
-              <a class="nav-link" href={item.href}>{item.label}</a>
-            </li>
-          ))
-        }
+        {NAV.map((item) => (
+          <li>
+            <a class="nav-link" href={item.href}>
+              {item.label}
+            </a>
+          </li>
+        ))}
       </ul>
     </nav>
     <div class="actions">
-      <button type="button" class="theme-toggle js-only" aria-label="Switch to dark theme" aria-keyshortcuts="Control+J" title="Switch theme (Ctrl+J)">
+      <button
+        type="button"
+        class="theme-toggle js-only"
+        aria-label="Switch to dark theme"
+        aria-keyshortcuts="Control+J"
+        title="Switch theme (Ctrl+J)"
+      >
         <Icon name="moon" class="icon-moon" />
         <Icon name="sun" class="icon-sun" strokeWidth={2.6} />
       </button>
-      <a class="btn btn-primary book" href={BOOKING_URL} aria-label="Book a call"><Icon name="talk" /><span>Book a call</span></a>
+      <a class="btn btn-primary book" href={BOOKING_URL} aria-label="Book a call">
+        <Icon name="talk" />
+        <span>Book a call</span>
+      </a>
     </div>
   </div>
 </header>

@@ -86,7 +86,7 @@ const reached = milestone ? milestoneOf(format, to) : undefined;
     count.querySelector<HTMLElement>('.ticker')!.textContent = tick(
       count.dataset.countFormat as Format,
       Number(count.dataset.countFrom),
-      Number(count.dataset.countTo),
+      Number(count.dataset.countTo)
     );
     count.removeAttribute('data-flash');
     count.setAttribute('data-counting', '');
@@ -127,7 +127,7 @@ const reached = milestone ? milestoneOf(format, to) : undefined;
           if (entry.isIntersecting && armed.has(count)) run(count);
         }
       },
-      { threshold: 0.6 },
+      { threshold: 0.6 }
     );
     // Once its section is entirely out of view, it's re-armed, so it counts again when the section comes back
     const sections = new Map<Element, HTMLElement[]>();

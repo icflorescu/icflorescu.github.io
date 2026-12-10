@@ -19,7 +19,10 @@ const { id, variant = 'secondary' } = Astro.props;
     Email me
   </button>
   <span class="popup" id={id} popover>
-    <a class="btn btn-secondary address" href="#"><Icon name="mail" /><span></span></a>
+    <a class="btn btn-secondary address" href="#">
+      <Icon name="mail" />
+      <span></span>
+    </a>
     <button type="button" class="btn btn-secondary copy" aria-label="Copy email address">
       <Icon name="copy" class="icon-copy" />
       <Icon name="check" class="icon-check" />
@@ -81,7 +84,7 @@ const { id, variant = 'secondary' } = Astro.props;
       () => {
         if (isOpen() && Math.abs(scrollY - openScrollY) > 8) close();
       },
-      { passive: true },
+      { passive: true }
     );
     addEventListener('resize', () => {
       if (isOpen()) place();

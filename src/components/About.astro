@@ -28,13 +28,13 @@ const QUOTES = [
       <h2 id="about-title">Curious by nature</h2>
       <div class="prose">
         <p>
-          I like understanding how things work, and then making them work better. That curiosity got me from an
-          Internet café in 1998 to insurance platforms, marketplaces, tax software and a fair amount of open source.
+          I like understanding how things work, and then making them work better. That curiosity got me from an Internet
+          café in 1998 to insurance platforms, marketplaces, tax software and a fair amount of open source.
         </p>
         <p>
-          I read a lot: fantasy, fiction, history and tech. I was a consultant and co-editor for <a
-            href="https://kingshost.github.io/">The King’s Host</a
-          >, a fantasy novel. Off-screen, you’ll find me drinking good coffee or on a mountain trail.
+          I read a lot: fantasy, fiction, history and tech. I was a consultant and co-editor for{' '}
+          <a href="https://kingshost.github.io/">The King’s Host</a>, a fantasy novel. Off-screen, you’ll find me
+          drinking good coffee or on a mountain trail.
         </p>
         <p>
           I like open source, lazy mornings and honest conversations. I don’t like hypocrisy, xenophobia, willful
@@ -42,13 +42,17 @@ const QUOTES = [
         </p>
       </div>
       <ul class="quotes">
-        {QUOTES.map((quote) => <li>“{quote}”</li>)}
+        {QUOTES.map((quote) => (
+          <li>“{quote}”</li>
+        ))}
       </ul>
     </div>
     <div class="card stack">
       <h3>What I build with these days</h3>
       <ul class="chips">
-        {STACK.map((item) => <li>{item}</li>)}
+        {STACK.map((item) => (
+          <li>{item}</li>
+        ))}
       </ul>
       <p>Before that:</p>
       <ul class="before">
