@@ -32,15 +32,15 @@ export type Stats = {
   monthly: Record<string, number>;
 };
 
-// Taken on 2026-11-25 from the GitHub and npm APIs.
+// Taken on 2026-12-10 from the GitHub and npm APIs.
 const SNAPSHOT: Stats = {
-  date: '2026-11-25',
+  date: '2026-12-10',
   live: false,
-  totalStars: 4065,
-  monthlyDownloads: 1_175_672,
-  yearlyDownloads: 6_714_690,
+  totalStars: 4066,
+  monthlyDownloads: 1_255_614,
+  yearlyDownloads: 7_385_264,
   stars: {
-    'mantine-datatable': 1262,
+    'mantine-datatable': 1263,
     'trpc-sveltekit': 834,
     'iisexpress-proxy': 745,
     'mantine-contextmenu': 176,
@@ -49,12 +49,12 @@ const SNAPSHOT: Stats = {
     'next-server-actions-parallel': 57,
   },
   monthly: {
-    'mantine-datatable': 919_344,
-    'mantine-contextmenu': 121_248,
-    'trpc-sveltekit': 96_902,
-    'pocketbase-uml': 875,
-    'next-server-actions-parallel': 4362,
-    'iisexpress-proxy': 6841,
+    'mantine-datatable': 979_609,
+    'mantine-contextmenu': 134_908,
+    'trpc-sveltekit': 95_154,
+    'pocketbase-uml': 688,
+    'next-server-actions-parallel': 4133,
+    'iisexpress-proxy': 10_471,
   },
 };
 

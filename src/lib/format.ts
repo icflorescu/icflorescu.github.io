@@ -23,8 +23,12 @@ export function tick(format: Format, n: number, to: number) {
   const digits = (value: number, of: number) => String(value).padStart(String(of).length, '0');
   if (format === 'compact') {
     if (to >= 1_000_000) {
-      const tenths = digits(Math.floor(n / 100_000), Math.floor(to / 100_000));
-      return `${tenths.slice(0, -1)}.${tenths.slice(-1)}M`;
+      if (n >= 1_000_000) {
+        const tenths = digits(Math.floor(n / 100_000), Math.floor(to / 100_000));
+        return `${tenths.slice(0, -1)}.${tenths.slice(-1)}M`;
+      }
+      // Count up to 1M in k (as before), then switch to M; same width as "999k"/"1.0M".
+      return `${digits(Math.floor(n / 1000), 999)}k`;
     }
     if (to >= 1000) return `${digits(Math.floor(n / 1000), Math.floor(to / 1000))}k`;
   }
@@ -32,14 +36,21 @@ export function tick(format: Format, n: number, to: number) {
   return format === 'thousands' ? padded.replace(/\B(?=(\d{3})+$)/g, ',') : padded;
 }
 
-// Round-number steps for milestones, per format: whole millions for compact figures, whole thousands otherwise.
-const STEPS: Partial<Record<Format, number>> = { compact: 1_000_000, thousands: 1000 };
+// Round-number steps for milestones: whole 100k for compact figures past 1M, whole thousands otherwise.
+const STEPS: Partial<Record<Format, number>> = { thousands: 1000 };
 
 /**
- * The round number `n` has passed, rounded down to its format's step (1047616 → 1000000, 4066 → 4000), shown as
- * "Over 1M", "Over 4k" (always in the compact form). Undefined when there's none, or when `n` is exactly on it (it isn't "over" then).
+ * The round number `n` has passed, rounded down to its format's step (1255614 → 1200000, 4066 → 4000), shown as
+ * "Over 1.2M", "Over 4k" (always in the compact form). Undefined when there's none, or when `n` is exactly on it (it isn't "over" then).
  */
 export function milestone(format: Format, n: number) {
+  if (format === 'compact') {
+    // Below 1.1M there's no clean "Over …" that also avoids the k→M animation jump, so show the exact value.
+    if (n < 1_100_000) return undefined;
+    const step = 100_000;
+    const m = Math.floor(n / step) * step;
+    return n > m ? m : undefined;
+  }
   const step = STEPS[format];
   if (!step) return undefined;
   const m = Math.floor(n / step) * step;
