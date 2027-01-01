@@ -40,7 +40,7 @@ The site is a single static page built with [Astro](https://astro.build/). It al
 
 ### Requirements
 
-[Bun](https://bun.sh/) 1.4 or newer. Dependencies are pinned to exact versions (see `bunfig.toml`).
+[Bun](https://bun.sh/) 1.5 or newer. Dependencies are pinned to exact versions (see `bunfig.toml`).
 
 ### Develop
 
