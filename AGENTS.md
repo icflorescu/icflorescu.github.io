@@ -26,7 +26,7 @@ Private context (content decisions, research notes, open items) lives in `CLAUDE
 ## Stack
 
 - Astro 7, static output, one page. **Bun only** (no npm, pnpm or Node scripts); exact versions pinned (`bunfig.toml`).
-- TypeScript 6: `astro check` doesn't accept 7.0. Move to 7 only once 7.1 ships (it also needs `@astrojs/ts-content-mapper`).
+- TypeScript 7.1: `tsc --noEmit --runExternalCode` type-checks `.astro` files via the `contentMappers` entry in `tsconfig.json` (`@astrojs/ts-content-mapper`), after `astro sync`. `astro check` doesn't support TypeScript 7.
 - Biome for lint and format; `bun run check` also fails on formatting, so run `bun run format` first.
 - **`.astro` formatting is Prettier's** (`prettier-plugin-astro`, options mirrored from Biome in `.prettierrc`); Biome only lints `.astro` and its frontmatter, because it doesn't format Astro markup. `bun run format` runs both.
 - Commands: `bun run dev | build | preview | check | format | generate-images`.

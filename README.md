@@ -54,7 +54,7 @@ bun run dev        # http://localhost:4321
 | `bun run dev`             | Starts the dev server                                                                            |
 | `bun run build`           | Builds the static site into `dist/`                                                              |
 | `bun run preview`         | Serves the built site locally                                                                    |
-| `bun run check`           | Type-checks (`astro check`), lints (`Biome`) and format-checks (`Biome` + Prettier)               |
+| `bun run check`           | Type-checks (`astro sync` + `tsc`), lints (`Biome`) and format-checks (`Biome` + Prettier)        |
 | `bun run format`          | Applies Biome's formatting/fixes to scripts and Prettier's formatting to `.astro` markup          |
 | `bun run generate-images` | Regenerates the favicon set and the social image in `public/`                                     |
 
